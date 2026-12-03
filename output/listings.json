@@ -1,1 +1,49 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "title": "Comfortable Wireless Headphones with Bluetooth Connectivity",
+    "description": "Experience exceptional sound quality with our Wireless Headphones, designed for both style and comfort. Priced at $79.99, these headphones feature advanced Bluetooth connectivity, allowing you to enjoy your favorite music without any cords getting in the way. The padded ear cups provide a snug fit, ensuring hours of comfortable listening, whether you're at home, at the gym, or commuting. The sleek black design adds a modern touch to your audio experience, making them a must-have for music lovers. Perfect for use with a variety of devices, these headphones promise impressive sound clarity and bass. Elevate your audio journey today with the ultimate combination of comfort and technology.",
+    "features": [
+      "Bluetooth connectivity for wireless use",
+      "Padded ear cups for extended comfort",
+      "Sleek and modern design",
+      "Lightweight and portable",
+      "Compatible with various devices",
+      "Outstanding sound quality",
+      "Long-lasting battery life"
+    ],
+    "keywords": "wireless headphones, Bluetooth headphones, padded ear cups, electronics, comfortable headphones, sound quality, modern design, portable headphones, audio experience, music lovers"
+  },
+  {
+    "id": 2,
+    "name": "Running Shoes",
+    "title": "Lightweight Running Shoes for Everyday Training",
+    "description": "Elevate your running experience with these lightweight running shoes designed specifically for everyday training. Combining style and functionality, these shoes offer superior comfort and breathability, ensuring that your feet feel fresh mile after mile. The sleek design, with a bold color palette, enhances your look while the durable materials provide the support needed for intense workouts. Whether you're hitting the pavement or the treadmill, these shoes are perfect for those who seek to enhance their performance while enjoying a fashionable edge. Make every step count\u2014invest in your training today!",
+    "features": [
+      "Lightweight design for enhanced comfort",
+      "Breathable material for better airflow",
+      "Durable construction for longevity",
+      "Bold color scheme for style",
+      "Responsive cushioning for a smooth stride",
+      "Perfect for everyday training and workouts"
+    ],
+    "keywords": "running shoes, lightweight footwear, everyday training, athletic shoes, comfort, stylish design, breathable material, durable shoes, responsive cushioning, workout gear, performance footwear"
+  },
+  {
+    "id": 3,
+    "name": "Minimal Wristwatch",
+    "title": "Minimal Wristwatch: Elegant & Timeless Design",
+    "description": "Elevate your accessory game with our Minimal Wristwatch, a perfect blend of style and function. Featuring a clean dial and a sleek leather strap, this watch is designed for those who appreciate simplicity without compromising on elegance. Whether you're heading to the office or a night out, its timeless design makes it a versatile addition to any outfit. The lightweight build ensures comfort, while the durable materials guarantee long-lasting wear. Make a statement with a watch that embodies minimalism and sophistication, reflecting your style effortlessly. Embrace the art of simplicity and let each tick remind you of the moments that matter.",
+    "features": [
+      "Clean, minimalist dial for an understated look",
+      "High-quality leather strap for comfort",
+      "Lightweight design for all-day wear",
+      "Versatile for both casual and formal settings",
+      "Durable materials ensuring longevity",
+      "Easy to read time with sleek hands",
+      "Timeless design that complements any outfit"
+    ],
+    "keywords": "minimal wristwatch, elegant watch, leather strap, accessories, timeless design, lightweight watch, clean dial, versatile watch, sophisticated style, minimalist accessories"
+  }
+]
