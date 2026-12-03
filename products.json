@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "price": 79.99,
+    "category": "Electronics",
+    "additional_info": "Bluetooth connectivity and padded ear cups",
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
+  },
+  {
+    "id": 2,
+    "name": "Running Shoes",
+    "price": 64.50,
+    "category": "Footwear",
+    "additional_info": "Lightweight design for everyday training",
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+  },
+  {
+    "id": 3,
+    "name": "Minimal Wristwatch",
+    "price": 119.00,
+    "category": "Accessories",
+    "additional_info": "Clean dial with a leather strap",
+    "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
+  }
+]
