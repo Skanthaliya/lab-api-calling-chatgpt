@@ -18,7 +18,7 @@ IMAGE_DIR = ROOT / "product_images"
 OUTPUT_DIR = ROOT / "output"
 
 
-# Part 1: input, image encoding, and prompt
+# Step 1-4: setup, data, image, and prompt
 
 def load_products():
     return json.loads(PRODUCTS_FILE.read_text())
@@ -32,28 +32,40 @@ def download_image(product):
     return image_path
 
 
-def encode_image(image_path):
-    image_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
-    encoded = base64.b64encode(image_path.read_bytes()).decode("utf-8")
-    return f"data:{image_type};base64,{encoded}"
+def encode_image_to_base64(image_path):
+    return base64.b64encode(image_path.read_bytes()).decode("utf-8")
 
 
-def create_prompt(product):
-    extra = product.get("additional_info", "")
+def create_product_listing_prompt(
+    product_name, price, category, additional_info=None
+):
+    extra = f"- Additional Info: {additional_info}" if additional_info else ""
     return f"""You are an e-commerce copywriter. Use the product image and metadata below.
 
-Name: {product['name']}
-Price: ${product['price']:.2f}
-Category: {product['category']}
-Additional information: {extra}
+Product Information:
+- Name: {product_name}
+- Price: ${price:.2f}
+- Category: {category}
+{extra}
 
 Return only valid JSON with these fields:
-title (60 characters or fewer), description (150-200 words), features (5-7 items),
-and keywords (10-15 comma-separated keywords). Only describe details visible in
-the image or provided above."""
+1. Product Title (60 characters or fewer)
+2. Product Description (150-200 words)
+3. Key Features (5-7 items)
+4. SEO Keywords (10-15 comma-separated keywords)
+
+Use this JSON structure:
+{{
+    "title": "Product title here",
+    "description": "Full description here",
+    "features": ["Feature 1", "Feature 2"],
+    "keywords": "keyword1, keyword2"
+}}
+
+Only describe details visible in the image or provided above."""
 
 
-# Part 2: API request, batch processing, and errors
+# Step 5-7: API request, batch processing, and errors
 
 def parse_listing(text):
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
@@ -68,7 +80,15 @@ def create_listing(client, product, image_data):
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": create_prompt(product)},
+                    {
+                        "type": "text",
+                        "text": create_product_listing_prompt(
+                            product["name"],
+                            product["price"],
+                            product["category"],
+                            product.get("additional_info"),
+                        ),
+                    },
                     {"type": "image_url", "image_url": {"url": image_data}},
                 ],
             }
@@ -81,7 +101,11 @@ def process_products(products, client):
     listings, errors = [], []
     for product in products:
         try:
-            image_data = encode_image(download_image(product))
+            image_path = download_image(product)
+            image_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
+            image_data = (
+                f"data:{image_type};base64,{encode_image_to_base64(image_path)}"
+            )
             listing = create_listing(client, product, image_data)
             listings.append({"id": product["id"], "name": product["name"], **listing})
         except Exception as error:
